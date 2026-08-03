@@ -76,7 +76,7 @@ threat classes:
 ## Install
 
 ```bash
-pip install prompt-lint
+pip install prompt-unicode-lint   # PyPI name; the CLI is still `prompt-lint`
 ```
 
 Or from source:
