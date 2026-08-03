@@ -194,10 +194,15 @@ Every rule maps to a documented threat class. Levels are SARIF levels
 
 ### False-positive discipline
 
-- **Homoglyphs** are only flagged inside a **mixed-script token** (an ASCII
-  letter next to a look-alike) or a token that is **entirely** disguised
-  look-alikes rendering as a Latin word. A pure Cyrillic or Greek word is left
-  alone.
+- **Homoglyphs** are flagged inside a **mixed-script token** (an ASCII letter
+  next to a look-alike), or in a token made **entirely** of look-alike letters
+  that renders as a Latin word. A foreign-script word containing at least one
+  letter **outside** the curated confusables table is left alone. The limit is
+  inherent: a short word spelled with only ASCII-look-alike letters (for
+  example a two-letter Cyrillic or Greek word whose every letter has an ASCII
+  twin) is indistinguishable from a Latin word disguised the same way, so it
+  **is** flagged — that ambiguity is the attack surface. Suppress a legitimate
+  one with `--allow`.
 - **ZWJ / ZWNJ** are reported at `note`, never `warning`, because they are
   valid in emoji sequences and several scripts.
 - A **leading U+FEFF** byte-order mark is allowed; only a mid-file U+FEFF is
