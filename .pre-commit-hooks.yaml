@@ -1,0 +1,14 @@
+- id: prompt-lint
+  name: prompt-lint (hidden-unicode / homoglyph scanner for prompt files)
+  description: >-
+    Scan SKILL.md, MCP config JSON/YAML and system-prompt .md/.txt files for
+    hidden invisible-unicode, bidi overrides, Unicode tag-block smuggling,
+    cross-script homoglyphs and Turkish casefold traps. Fails the commit on
+    findings at or above --fail-on (default: warning).
+  entry: prompt-lint
+  language: python
+  # Restrict to the file types that are actually prompt/agent surfaces. Users
+  # can override `files:`/`args:` in their own .pre-commit-config.yaml.
+  types_or: [markdown, json, yaml, plain-text]
+  args: ["--fail-on", "warning"]
+  pass_filenames: true

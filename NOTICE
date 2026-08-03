@@ -1,0 +1,32 @@
+prompt-lint
+Copyright 2026 Fevzi Ege Yurtsevenler
+
+This product includes software developed by Fevzi Ege Yurtsevenler.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---------------------------------------------------------------------------
+
+The curated homoglyph/confusable table draws on the character equivalences
+published in the Unicode Security Mechanisms data (UTS #39, "confusables.txt"),
+distributed by Unicode, Inc. under the Unicode License. Only a small, manually
+reviewed subset is reproduced here; this project does not redistribute the
+Unicode data files.
+
+The threat classes this linter detects (invisible-character smuggling, bidi
+"Trojan Source" reordering per CVE-2021-42574, Unicode tag-block ASCII
+smuggling, cross-script homoglyphs, and locale casefold traps) are documented
+by prior work including the Unicode Consortium, the Trojan Source research by
+Nicholas Boucher and Ross Anderson, and skill/agent security auditing guidance
+from SlowMist and Trail of Bits. prompt-lint operationalizes those known
+classes as a CI check; it does not claim to have discovered them.

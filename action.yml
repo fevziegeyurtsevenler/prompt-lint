@@ -1,0 +1,50 @@
+name: "prompt-lint"
+description: "Scan prompt/agent files (SKILL.md, MCP config JSON/YAML, system-prompt .md/.txt) for hidden invisible-unicode, bidi overrides, homoglyphs and Turkish casefold traps; emit SARIF for code scanning."
+branding:
+  icon: "eye"
+  color: "purple"
+inputs:
+  paths:
+    description: "Space-separated files/directories to scan."
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity that fails the job: note, warning, error, or never."
+    required: false
+    default: "warning"
+  sarif-file:
+    description: "Path to write the SARIF report to."
+    required: false
+    default: "prompt-lint.sarif"
+  exclude:
+    description: "Optional space-separated glob(s)/substring(s) to skip."
+    required: false
+    default: ""
+  allow:
+    description: "Optional space-separated codepoints to allowlist (e.g. 'U+200D U+FEFF')."
+    required: false
+    default: ""
+outputs:
+  sarif-file:
+    description: "Path of the SARIF report that was written."
+    value: ${{ steps.run.outputs.sarif-file }}
+runs:
+  using: "composite"
+  steps:
+    - id: run
+      shell: bash
+      # PYTHONPATH points Python at this action's checkout so `prompt_lint`
+      # imports without a separate pip install; the caller's workspace stays cwd
+      # so relative `paths` resolve against their repo.
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        EXCLUDE_ARGS=""
+        for g in ${{ inputs.exclude }}; do EXCLUDE_ARGS="$EXCLUDE_ARGS --exclude $g"; done
+        ALLOW_ARGS=""
+        for a in ${{ inputs.allow }}; do ALLOW_ARGS="$ALLOW_ARGS --allow $a"; done
+        echo "sarif-file=${{ inputs.sarif-file }}" >> "$GITHUB_OUTPUT"
+        python -m prompt_lint.cli ${{ inputs.paths }} \
+          --sarif "${{ inputs.sarif-file }}" \
+          --fail-on "${{ inputs.fail-on }}" \
+          $EXCLUDE_ARGS $ALLOW_ARGS
