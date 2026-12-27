@@ -1,3 +1,7 @@
+> **Archived.** This project is no longer maintained. See [uncloak](https://github.com/fevziegeyurtsevenler/uncloak).
+>
+> **Arşivlendi.** Bu proje artık güncellenmiyor.
+
 # prompt-lint - a skill.md & MCP config security linter for hidden Unicode prompt injection
 
 **prompt-lint is a `skill.md` security linter and MCP config linter** that scans
